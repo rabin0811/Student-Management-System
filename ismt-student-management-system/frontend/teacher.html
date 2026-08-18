@@ -1,0 +1,534 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISMT College — Teacher Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .dashboard-header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #e94560 100%);
+            padding: 2rem 2rem 1.5rem;
+            color: #fff;
+            border-radius: var(--radius-lg);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .dashboard-header::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            right: -20%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(240,180,41,0.12) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        .dashboard-header h1 { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 800; margin-bottom: 0.3rem; }
+        .dashboard-header p { opacity: 0.85; font-size: 0.9rem; }
+        .dashboard-header .badge { background: rgba(255,255,255,0.15); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.78rem; display: inline-block; margin-top: 0.5rem; border: 1px solid rgba(255,255,255,0.2); }
+
+        .section-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0;
+        }
+        .section-tab {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+            transition: all var(--transition);
+            font-family: 'Inter', sans-serif;
+        }
+        .section-tab:hover { color: #e94560; }
+        .section-tab.active {
+            color: #e94560;
+            border-bottom-color: #e94560;
+        }
+
+        .section-content { display: none; }
+        .section-content.active { display: block; animation: fadeInUp 0.4s ease; }
+
+        .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+        .stat-card {
+            background: var(--surface);
+            border-radius: var(--radius-md);
+            padding: 1.2rem;
+            box-shadow: var(--shadow);
+            border-left: 4px solid #e94560;
+        }
+        .stat-card .stat-value { font-size: 2rem; font-weight: 800; color: #e94560; }
+        .stat-card .stat-label { font-size: 0.78rem; color: var(--text-light); margin-top: 0.2rem; }
+
+        .student-card {
+            background: var(--surface);
+            border-radius: var(--radius-md);
+            padding: 1.2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: transform 0.2s ease;
+        }
+        .student-card:hover { transform: translateY(-2px); }
+        .student-info h3 { font-size: 1rem; font-weight: 700; color: var(--text); }
+        .student-info p { font-size: 0.82rem; color: var(--text-light); margin-top: 0.2rem; }
+        .student-actions { display: flex; gap: 0.5rem; }
+
+        .review-card {
+            background: var(--surface);
+            border-radius: var(--radius-md);
+            padding: 1.2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 0.8rem;
+            border-left: 4px solid #f39c12;
+        }
+        .review-card .review-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+        .review-card .review-student { font-weight: 700; color: var(--text); }
+        .review-card .review-date { font-size: 0.78rem; color: var(--text-muted); }
+        .review-card .review-subject { font-size: 0.85rem; color: #e94560; font-weight: 600; margin-bottom: 0.3rem; }
+        .review-card .review-comment { font-size: 0.88rem; color: var(--text-light); line-height: 1.5; }
+        .review-card .review-rating { margin-top: 0.5rem; font-size: 0.9rem; }
+        .star { color: #ccc; }
+        .star.filled { color: #f4b429; }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-muted);
+        }
+        .empty-state .empty-icon { font-size: 3rem; margin-bottom: 0.8rem; }
+        .empty-state p { font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="topbar">
+        <div class="topbar-left">
+            <span>&#9742; +977-1-4112122 / 4112159</span>
+            <span>&#9993; info@ismt.edu.np</span>
+            <span>&#128205; Tinkune, Gairigaun, Kathmandu</span>
+        </div>
+        <div class="topbar-right">
+            <a href="https://ismt.edu.np" target="_blank">ismt.edu.np</a>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="home.html" class="nav-brand">
+            <div class="nav-logo">ISMT</div>
+            <div class="nav-text">
+                <h1>ISMT College</h1>
+                <p>Teacher Dashboard</p>
+            </div>
+        </a>
+        <div class="nav-links">
+            <span class="nav-link" id="teacherName">Teacher</span>
+            <button class="btn btn-outline btn-sm" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Dashboard Header -->
+        <div class="dashboard-header">
+            <h1 id="welcomeMsg">Welcome, Teacher!</h1>
+            <p>Manage your assigned students, write reviews, and track performance.</p>
+            <span class="badge" id="deptBadge">Department</span>
+        </div>
+
+        <!-- Stats -->
+        <div class="stat-row">
+            <div class="stat-card">
+                <div class="stat-value" id="statStudents">0</div>
+                <div class="stat-label">Assigned Students</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="statReviews">0</div>
+                <div class="stat-label">Reviews Given</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="statAvgRating">-</div>
+                <div class="stat-label">Avg Rating</div>
+            </div>
+        </div>
+
+        <!-- Section Tabs -->
+<div class="section-tabs">
+            <button class="section-tab active" onclick="switchSection('students')">My Students</button>
+            <button class="section-tab" onclick="switchSection('subjects')">My Subjects</button>
+            <button class="section-tab" onclick="switchSection('reviews')">Write Review</button>
+            <button class="section-tab" onclick="switchSection('history')">Review History</button>
+            <button class="section-tab" onclick="switchSection('results')">Add Result</button>
+        </div>
+
+        <!-- My Students Section -->
+        <div class="section-content active" id="sectionStudents">
+            <div id="studentList"></div>
+        </div>
+
+        <!-- My Subjects Section -->
+        <div class="section-content" id="sectionSubjects">
+            <p style="color:var(--text-light);font-size:.88rem;margin-bottom:1rem;">These are the subjects / modules you teach. The subject dropdowns in the review &amp; result forms are pre-filled from this list.</p>
+            <div id="subjectList"></div>
+        </div>
+
+        <!-- Write Review Section -->
+        <div class="section-content" id="sectionReviews">
+            <div class="form-card">
+                <h3 style="margin-bottom:1rem;color:var(--text);">Write a Review</h3>
+                <form id="reviewForm" onsubmit="submitReview(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reviewStudent">Select Student</label>
+                            <select class="form-input" id="reviewStudent" required>
+                                <option value="">Choose a student...</option>
+                            </select>
+                        </div>
+<div class="form-group">
+                            <label for="reviewSubject">Subject</label>
+                            <select class="form-input" id="reviewSubject" required>
+                                <option value="">Select your subject...</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reviewRating">Rating (1-5)</label>
+                            <select class="form-input" id="reviewRating" required>
+                                <option value="5">5 - Excellent</option>
+                                <option value="4">4 - Very Good</option>
+                                <option value="3" selected>3 - Good</option>
+                                <option value="2">2 - Fair</option>
+                                <option value="1">1 - Poor</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>&nbsp;</label>
+                            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Submit Review</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="reviewComment">Comment</label>
+                        <textarea class="form-input" id="reviewComment" rows="3" placeholder="Write detailed feedback for the student..." required></textarea>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Review History Section -->
+        <div class="section-content" id="sectionHistory">
+            <div id="reviewHistory"></div>
+        </div>
+
+        <!-- Add Result Section -->
+        <div class="section-content" id="sectionResults">
+            <div class="form-card">
+                <h3 style="margin-bottom:1rem;color:var(--text);">Add Result</h3>
+                <form id="resultForm" onsubmit="submitResult(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="resultStudent">Select Student</label>
+                            <select class="form-input" id="resultStudent" required>
+                                <option value="">Choose a student...</option>
+                            </select>
+                        </div>
+<div class="form-group">
+                            <label for="resultSubject">Subject</label>
+                            <select class="form-input" id="resultSubject" required>
+                                <option value="">Select your subject...</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="resultMarks">Marks (out of 100)</label>
+                            <input type="number" class="form-input" id="resultMarks" min="0" max="100" placeholder="0-100" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="resultSemester">Semester</label>
+                            <select class="form-input" id="resultSemester" required>
+                                <option value="1">Semester 1</option>
+                                <option value="2">Semester 2</option>
+                                <option value="3">Semester 3</option>
+                                <option value="4">Semester 4</option>
+                                <option value="5">Semester 5</option>
+                                <option value="6">Semester 6</option>
+                                <option value="7">Semester 7</option>
+                                <option value="8">Semester 8</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="resultAcademicYear">Academic Year</label>
+                        <input type="text" class="form-input" id="resultAcademicYear" placeholder="e.g. 2025/26" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Add Result</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-bottom" style="border:none;margin:0;padding-top:0;">
+            <span>&copy; 2026 ISMT College. All rights reserved.</span>
+            <span>In partnership with <a href="https://www.sunderland.ac.uk/" target="_blank">University of Sunderland, UK</a></span>
+        </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script>
+        const API = window.API_URL || "";
+        let currentUser = null;
+        let assignedStudents = [];
+
+        // Auth check
+        function checkAuth() {
+            const user = sessionStorage.getItem("user");
+            if (!user) { window.location.href = "login.html"; return false; }
+            currentUser = JSON.parse(user);
+            if (currentUser.role !== "teacher") { window.location.href = "login.html"; return false; }
+            return true;
+        }
+
+        function logout() {
+            sessionStorage.removeItem("user");
+            window.location.href = "home.html";
+        }
+
+        // Init
+        async function init() {
+            if (!checkAuth()) return;
+            document.getElementById("welcomeMsg").textContent = `Welcome, ${currentUser.name}!`;
+            document.getElementById("teacherName").textContent = currentUser.name;
+            document.getElementById("deptBadge").textContent = currentUser.department || "General";
+            await loadAssignedStudents();
+            await loadReviewHistory();
+            updateStats();
+        }
+
+        function switchSection(section) {
+            document.querySelectorAll(".section-tab").forEach(t => t.classList.remove("active"));
+            document.querySelectorAll(".section-content").forEach(c => c.classList.remove("active"));
+            event.target.classList.add("active");
+            document.getElementById("section" + section.charAt(0).toUpperCase() + section.slice(1)).classList.add("active");
+        }
+
+// Load assigned students
+        async function loadAssignedStudents() {
+            try {
+                const res = await fetch(`${API}/teachers/${currentUser.id}/students`);
+                if (!res.ok) throw new Error("Failed to load");
+                assignedStudents = await res.json();
+                renderStudentList();
+                populateStudentDropdowns();
+                await loadMySubjects();
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // Load the subjects this teacher teaches (linked via teacher_modules)
+        async function loadMySubjects() {
+            try {
+                const res = await fetch(`${API}/teachers/${currentUser.id}/modules`);
+                if (!res.ok) throw new Error("Failed to load subjects");
+                const mods = await res.json();
+                const container = document.getElementById("subjectList");
+                if (mods.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <div class="empty-icon">&#128218;</div>
+                            <p>No subjects assigned yet.<br>Ask admin to assign the subjects you teach.</p>
+                        </div>`;
+                } else {
+                    container.innerHTML = mods.map(m => `
+                        <div class="student-card">
+                            <div class="student-info">
+                                <h3>${esc(m.module)}</h3>
+                                <p>${m.course} &bull; ${m.semester}</p>
+                            </div>
+                            <span class="badge" style="background:rgba(233,69,96,.1);color:#e94560;padding:.3rem .8rem;border-radius:20px;font-size:.78rem;font-weight:600;">Subject</span>
+                        </div>`).join("");
+                }
+                // populate the subject dropdowns in both forms
+                const opts = mods.map(m => `<option value="${esc(m.module)}">${esc(m.module)} (${esc(m.course)} - ${esc(m.semester)})</option>`).join("");
+                document.getElementById("reviewSubject").innerHTML = '<option value="">Select your subject...</option>' + opts;
+                document.getElementById("resultSubject").innerHTML = '<option value="">Select your subject...</option>' + opts;
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        function esc(text) {
+            const d = document.createElement("div");
+            d.textContent = text;
+            return d.innerHTML;
+        }
+
+        function renderStudentList() {
+            const container = document.getElementById("studentList");
+            if (assignedStudents.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">&#128100;</div>
+                        <p>No students assigned yet.<br>Ask admin to assign students to you.</p>
+                    </div>`;
+                return;
+            }
+            container.innerHTML = assignedStudents.map(s => `
+                <div class="student-card">
+                    <div class="student-info">
+                        <h3>${s.name}</h3>
+                        <p>${s.email} &bull; ${s.course} &bull; ${s.result_count || 0} results</p>
+                    </div>
+                    <div class="student-actions">
+                        <button class="btn btn-outline btn-sm" onclick="quickReview('${s.id}', '${s.name}')">Write Review</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function populateStudentDropdowns() {
+            const opts = assignedStudents.map(s => `<option value="${s.id}">${s.name} (${s.course})</option>`).join("");
+            const defaultOpt = '<option value="">Choose a student...</option>';
+            document.getElementById("reviewStudent").innerHTML = defaultOpt + opts;
+            document.getElementById("resultStudent").innerHTML = defaultOpt + opts;
+        }
+
+        function quickReview(studentId, studentName) {
+            document.getElementById("reviewStudent").value = studentId;
+            document.getElementById("reviewStudent").dispatchEvent(new Event("change"));
+            switchSection("reviews");
+            document.querySelectorAll(".section-tab").forEach(t => t.classList.remove("active"));
+            document.querySelectorAll(".section-tab")[1].classList.add("active");
+        }
+
+        // Submit review
+        async function submitReview(e) {
+            e.preventDefault();
+            const studentId = document.getElementById("reviewStudent").value;
+            const subject = document.getElementById("reviewSubject").value.trim();
+            const comment = document.getElementById("reviewComment").value.trim();
+            const rating = parseInt(document.getElementById("reviewRating").value);
+
+            if (!studentId || !subject || !comment) {
+                alert("Please fill in all fields.");
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API}/students/${studentId}/reviews`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        teacher_id: currentUser.id,
+                        subject,
+                        comment,
+                        rating
+                    })
+                });
+                if (!res.ok) throw new Error("Failed");
+                alert("Review submitted successfully!");
+                document.getElementById("reviewForm").reset();
+                await loadReviewHistory();
+                updateStats();
+            } catch (err) {
+                alert("Error submitting review. Please try again.");
+                console.error(err);
+            }
+        }
+
+        // Load review history
+        async function loadReviewHistory() {
+            try {
+                const res = await fetch(`${API}/teachers/${currentUser.id}/reviews`);
+                if (!res.ok) throw new Error("Failed");
+                const reviews = await res.json();
+                renderReviewHistory(reviews);
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        function renderReviewHistory(reviews) {
+            const container = document.getElementById("reviewHistory");
+            if (reviews.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">&#128221;</div>
+                        <p>No reviews written yet.<br>Start by writing a review for your students.</p>
+                    </div>`;
+                return;
+            }
+            container.innerHTML = reviews.map(r => `
+                <div class="review-card">
+                    <div class="review-header">
+                        <span class="review-student">${r.student_name || 'Student'}</span>
+                        <span class="review-date">${new Date(r.created_at).toLocaleDateString()}</span>
+                    </div>
+                    <div class="review-subject">${r.subject}</div>
+                    <div class="review-comment">${r.comment}</div>
+                    <div class="review-rating">${renderStars(r.rating)}</div>
+                </div>
+            `).join("");
+        }
+
+        function renderStars(rating) {
+            let stars = "";
+            for (let i = 1; i <= 5; i++) {
+                stars += `<span class="star ${i <= rating ? 'filled' : ''}">&#9733;</span>`;
+            }
+            return stars;
+        }
+
+        function updateStats() {
+            document.getElementById("statStudents").textContent = assignedStudents.length;
+        }
+
+        // Submit result
+        async function submitResult(e) {
+            e.preventDefault();
+            const studentId = document.getElementById("resultStudent").value;
+            const subject = document.getElementById("resultSubject").value.trim();
+            const marks = parseInt(document.getElementById("resultMarks").value);
+            const semester = parseInt(document.getElementById("resultSemester").value);
+            const academicYear = document.getElementById("resultAcademicYear").value.trim();
+
+            if (!studentId || !subject || isNaN(marks) || !academicYear) {
+                alert("Please fill in all fields.");
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API}/students/${studentId}/results`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ subject, marks, semester, academic_year: academicYear })
+                });
+                if (!res.ok) throw new Error("Failed");
+                alert("Result added successfully!");
+                document.getElementById("resultForm").reset();
+            } catch (err) {
+                alert("Error adding result. Please try again.");
+                console.error(err);
+            }
+        }
+
+        init();
+    </script>
+</body>
+</html>

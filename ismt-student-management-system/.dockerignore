@@ -1,0 +1,8 @@
+backend/.venv
+backend/__pycache__
+*.pyc
+report-screenshots
+*.docx
+*.doc
+*.md
+*.html

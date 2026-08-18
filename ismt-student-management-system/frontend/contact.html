@@ -1,0 +1,387 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISMT College — Contact & Inquiries</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .contact-hero {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #e94560 100%);
+            padding: 5rem 2rem 3rem;
+            color: #fff;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .contact-hero::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(243,156,18,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+        .contact-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        .contact-hero p {
+            opacity: 0.85;
+            font-size: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            padding: 3rem 2rem;
+        }
+
+        .contact-form-card {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            padding: 2rem;
+            border: 1px solid var(--border);
+        }
+        .contact-form-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 0.3rem;
+        }
+        .contact-form-card .subtitle {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .contact-info-card {
+            background: linear-gradient(135deg, #1a1a2e, #e94560);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            color: #fff;
+        }
+        .contact-info-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 0.3rem;
+        }
+        .contact-info-card .subtitle {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            margin-bottom: 2rem;
+        }
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .info-item .icon {
+            width: 42px;
+            height: 42px;
+            background: rgba(255,255,255,0.12);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        .info-item h4 { font-size: 0.9rem; font-weight: 700; }
+        .info-item p { font-size: 0.82rem; opacity: 0.75; margin-top: 0.1rem; }
+
+        .success-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(6px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .success-overlay.show { display: flex; }
+        .success-card {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            padding: 3rem;
+            text-align: center;
+            max-width: 400px;
+            animation: scaleIn 0.3s ease;
+        }
+        .success-card .check {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.2rem;
+            font-size: 2rem;
+            color: #fff;
+        }
+        .success-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+        .success-card p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .contact-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="topbar">
+        <div class="topbar-left">
+            <span>&#9742; +977-1-4112122 / 4112159</span>
+            <span>&#9993; info@ismt.edu.np</span>
+            <span>&#128205; Tinkune, Gairigaun, Kathmandu</span>
+        </div>
+        <div class="topbar-right">
+            <a href="https://ismt.edu.np" target="_blank">ismt.edu.np</a>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="home.html" class="nav-brand">
+            <div class="nav-logo">ISMT</div>
+            <div class="nav-text">
+                <h1>ISMT College</h1>
+                <p>Student Management System</p>
+            </div>
+        </a>
+        <div class="nav-links">
+            <a href="home.html" class="nav-link">Home</a>
+            <a href="home.html#courses" class="nav-link">Courses</a>
+            <a href="contact.html" class="nav-link active">Contact</a>
+            <a href="login.html" class="btn btn-primary btn-sm">Login</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="contact-hero">
+        <h1>Contact & Inquiries</h1>
+        <p>Have questions about admissions, courses, or fees? Send us a message and our admin team will get back to you.</p>
+    </section>
+
+    <!-- Contact Grid -->
+    <div class="contact-grid">
+        <!-- Contact Form -->
+        <div class="contact-form-card">
+            <h2>Send Us a Message</h2>
+            <p class="subtitle">Fill in the form below and we'll respond as soon as possible.</p>
+            <form id="contactForm" onsubmit="submitMessage(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="contactName">Full Name *</label>
+                        <input type="text" class="form-input" id="contactName" placeholder="e.g. Aarav Sharma" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactEmail">Email *</label>
+                        <input type="email" class="form-input" id="contactEmail" placeholder="e.g. aarav@gmail.com" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="contactPhone">Phone</label>
+                        <input type="text" class="form-input" id="contactPhone" placeholder="e.g. +977-9841234567">
+                    </div>
+                    <div class="form-group">
+                        <label for="contactSubject">Subject *</label>
+                        <select class="form-input" id="contactSubject" required>
+                            <option value="">Select a subject</option>
+                            <option value="Admission Inquiry">Admission Inquiry</option>
+                            <option value="Course Information">Course Information</option>
+                            <option value="Fee Structure">Fee Structure</option>
+                            <option value="Scholarship">Scholarship</option>
+                            <option value="Transfer Request">Transfer Request</option>
+                            <option value="General Query">General Query</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="contactMessage">Message *</label>
+                    <textarea class="form-input" id="contactMessage" rows="5" placeholder="Write your message or question here..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" id="contactSubmitBtn" style="width:100%;justify-content:center;">
+                    Send Message &#10132;
+                </button>
+                <p id="contactFormMsg" style="text-align:center;font-size:0.82rem;margin-top:0.8rem;min-height:1.2em;"></p>
+            </form>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="contact-info-card">
+            <h2>Get in Touch</h2>
+            <p class="subtitle">Visit our campus or reach out through any of these channels.</p>
+            <div class="info-item">
+                <div class="icon">&#128205;</div>
+                <div>
+                    <h4>Address</h4>
+                    <p>Tinkune, Gairigaun, Kathmandu, Nepal</p>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="icon">&#9742;</div>
+                <div>
+                    <h4>Phone</h4>
+                    <p>+977-1-4112122 / 4112159</p>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="icon">&#9993;</div>
+                <div>
+                    <h4>Email</h4>
+                    <p>info@ismt.edu.np</p>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="icon">&#127760;</div>
+                <div>
+                    <h4>Website</h4>
+                    <p><a href="https://ismt.edu.np" target="_blank" style="color:#f39c12;">ismt.edu.np</a></p>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="icon">&#128337;</div>
+                <div>
+                    <h4>Office Hours</h4>
+                    <p>Sun - Fri: 8:00 AM - 4:00 PM</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Overlay -->
+    <div class="success-overlay" id="successOverlay">
+        <div class="success-card">
+            <div class="check">&#10003;</div>
+            <h3>Message Sent!</h3>
+            <p>Thank you for reaching out. Our admin team will review your inquiry and get back to you soon.</p>
+            <button class="btn btn-primary" onclick="closeSuccess()">OK</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>ISMT College</h3>
+                <p>International School of Management and Technology — Established 2011. Offering internationally recognized British degrees in partnership with the University of Sunderland, UK.</p>
+            </div>
+            <div>
+                <h4>Courses</h4>
+                <ul>
+                    <li><a href="home.html#courses">BSc IT</a></li>
+                    <li><a href="home.html#courses">BBA</a></li>
+                    <li><a href="home.html#courses">BHM</a></li>
+                    <li><a href="home.html#courses">Cyber Security</a></li>
+                    <li><a href="home.html#courses">MBA</a></li>
+                    <li><a href="home.html#courses">MSc Computing</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="https://ismt.edu.np" target="_blank">Official Website</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 ISMT College. All rights reserved.</span>
+            <span>In partnership with <a href="https://www.sunderland.ac.uk/" target="_blank">University of Sunderland, UK</a></span>
+        </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script>
+        const API = window.API_URL || "";
+
+        async function submitMessage(e) {
+            e.preventDefault();
+            const btn = document.getElementById("contactSubmitBtn");
+            const msg = document.getElementById("contactFormMsg");
+
+            const name = document.getElementById("contactName").value.trim();
+            const email = document.getElementById("contactEmail").value.trim();
+            const phone = document.getElementById("contactPhone").value.trim();
+            const subject = document.getElementById("contactSubject").value;
+            const message = document.getElementById("contactMessage").value.trim();
+
+            if (!name || !email || !subject || !message) {
+                msg.textContent = "Please fill in all required fields.";
+                msg.style.color = "#e94560";
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<div class="loading-dots"><span></span><span></span><span></span></div> Sending...';
+
+            try {
+                const res = await fetch(`${API}/messages`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ name, email, phone, subject, message })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error);
+
+                document.getElementById("contactForm").reset();
+                document.getElementById("successOverlay").classList.add("show");
+            } catch (err) {
+                msg.textContent = "Error: " + err.message;
+                msg.style.color = "#e94560";
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = 'Send Message &#10132;';
+            }
+        }
+
+        function closeSuccess() {
+            document.getElementById("successOverlay").classList.remove("show");
+        }
+
+        document.getElementById("successOverlay").addEventListener("click", (e) => {
+            if (e.target === document.getElementById("successOverlay")) closeSuccess();
+        });
+    </script>
+</body>
+</html>

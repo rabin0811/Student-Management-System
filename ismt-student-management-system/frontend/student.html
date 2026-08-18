@@ -1,0 +1,362 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISMT College — Student Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="topbar">
+        <div class="topbar-left">
+            <span>&#9742; +977-1-4112122 / 4112159</span>
+            <span>&#9993; info@ismt.edu.np</span>
+            <span>&#128205; Tinkune, Gairigaun, Kathmandu</span>
+        </div>
+        <div class="topbar-right">
+            <a href="https://ismt.edu.np" target="_blank">ismt.edu.np</a>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">
+            <div class="nav-logo">ISMT</div>
+            <div class="nav-text">
+                <h1>ISMT College</h1>
+                <p>Student Management System</p>
+            </div>
+        </a>
+        <div class="nav-links">
+            <a href="student.html" class="nav-link active">My Results</a>
+            <span class="nav-link" style="color:var(--primary);font-weight:600;" id="studentName">Student</span>
+            <a href="#" class="nav-link" id="logoutBtn" style="color:var(--danger);">Logout</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <div class="page-hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="dot"></span>
+                Student Portal
+            </div>
+            <h2>My Academic Results</h2>
+            <p>View your grades, marks, and academic progress at International School of Management and Technology.</p>
+        </div>
+    </div>
+
+    <main class="container">
+
+        <!-- Search -->
+        <section class="card search-card">
+            <div class="card-body">
+                <h2 style="font-size:1.1rem;font-weight:700;margin-bottom:0.3rem;color:var(--primary);">Find Your Results</h2>
+                <p class="search-desc">Enter your email or select your name from the dropdown to view your academic results.</p>
+                <div class="search-row">
+                    <div class="form-group search-input">
+                        <label for="searchEmail">Email Address</label>
+                        <input type="email" class="form-input" id="searchEmail" placeholder="e.g. aarav@student.ismt.edu.np">
+                    </div>
+                    <div class="form-group search-input">
+                        <label for="searchSelect">Or Select Student</label>
+                        <select class="form-input" id="searchSelect">
+                            <option value="">-- Choose a Student --</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-accent search-btn" id="searchBtn">&#128269; Search</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile -->
+        <section class="card profile-card" id="profileCard" style="display:none;">
+            <div class="card-body">
+                <div class="profile-header">
+                    <div>
+                        <div class="profile-name" id="profileName">Student Name</div>
+                        <p class="profile-detail"><strong>Course:</strong> <span id="profileCourse"></span></p>
+                        <p class="profile-detail"><strong>Email:</strong> <span id="profileEmail"></span></p>
+                    </div>
+                    <div class="profile-stats">
+                        <div class="profile-stat">
+                            <span class="stat-number" id="profileResultCount">0</span>
+                            <span class="stat-label">Results</span>
+                        </div>
+                        <div class="profile-stat">
+                            <span class="stat-number" id="profileAvg">--</span>
+                            <span class="stat-label">Avg Marks</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- My Modules -->
+        <section class="card" id="modulesCard" style="display:none; animation: fadeInUp 0.5s ease 0.1s both;">
+            <div class="card-header">
+                <h2>My Modules (Subjects Enrolled)</h2>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Course</th>
+                            <th>Semester</th>
+                            <th>Module</th>
+                            <th>Marks</th>
+                            <th>Grade</th>
+                        </tr>
+                    </thead>
+                    <tbody id="myModulesBody">
+                    </tbody>
+                </table>
+            </div>
+            <div id="noModulesMsg" class="empty-row" style="display:none;padding:2rem !important;">
+                No modules enrolled yet. Please contact the admin office.
+            </div>
+        </section>
+
+        <!-- Results Table -->
+        <section class="card" id="resultsCard" style="display:none; animation: fadeInUp 0.5s ease 0.2s both;">
+            <div class="card-header">
+                <h2>Your Results</h2>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Subject</th>
+                            <th>Marks</th>
+                            <th>Grade</th>
+                            <th>Semester</th>
+                        </tr>
+                    </thead>
+                    <tbody id="myResultsBody">
+                    </tbody>
+                </table>
+            </div>
+            <div id="noResultsMsg" class="empty-row" style="display:none;padding:2rem !important;">
+                No results found. Please contact the admin office.
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>ISMT College</h3>
+                <p>International School of Management and Technology — Established 2011. Offering internationally recognized British degrees in partnership with the University of Sunderland, UK.</p>
+            </div>
+            <div>
+                <h4>Courses</h4>
+                <ul>
+                    <li><a href="#">BSc IT</a></li>
+                    <li><a href="#">BBA</a></li>
+                    <li><a href="#">BHM</a></li>
+                    <li><a href="#">Cyber Security</a></li>
+                    <li><a href="#">MBA</a></li>
+                    <li><a href="#">MSc Computing</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="#">Tinkune, Gairigaun, Kathmandu</a></li>
+                    <li><a href="tel:+977-1-4112122">+977-1-4112122</a></li>
+                    <li><a href="mailto:info@ismt.edu.np">info@ismt.edu.np</a></li>
+                    <li><a href="https://ismt.edu.np" target="_blank">ismt.edu.np</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 ISMT College. All rights reserved.</span>
+            <span>In partnership with <a href="https://www.sunderland.ac.uk/" target="_blank">University of Sunderland, UK</a></span>
+        </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script>
+        const API = window.API_URL || "";
+        const currentUser = JSON.parse(sessionStorage.getItem("user") || "null");
+
+        // Auth check
+        if (!currentUser || currentUser.role !== "student") {
+            window.location.href = "login.html";
+        }
+
+        const searchEmail  = document.getElementById("searchEmail");
+        const searchSelect = document.getElementById("searchSelect");
+        const searchBtn    = document.getElementById("searchBtn");
+        const profileCard  = document.getElementById("profileCard");
+        const resultsCard  = document.getElementById("resultsCard");
+        const myResultsBody = document.getElementById("myResultsBody");
+        const noResultsMsg  = document.getElementById("noResultsMsg");
+
+        // Logout
+        document.getElementById("logoutBtn").addEventListener("click", (e) => {
+            e.preventDefault();
+            sessionStorage.removeItem("user");
+            window.location.href = "login.html";
+        });
+
+        // Set student name
+        if (currentUser) {
+            document.getElementById("studentName").textContent = currentUser.name;
+        }
+
+// Auto-load logged-in student's results
+        async function fetchAndShowModules(studentId) {
+            try {
+                const res = await fetch(`${API}/students/${studentId}/modules`);
+                if (!res.ok) throw new Error("Failed");
+                const mods = await res.json();
+                const body = document.getElementById("myModulesBody");
+                const emptyMsg = document.getElementById("noModulesMsg");
+                document.getElementById("modulesCard").style.display = "block";
+                if (!mods.length) {
+                    body.innerHTML = "";
+                    emptyMsg.style.display = "block";
+                    return;
+                }
+                emptyMsg.style.display = "none";
+                body.innerHTML = mods.map((m, i) => `
+                    <tr style="animation: fadeInUp 0.3s ease ${i * 0.04}s both">
+                        <td><strong style="color:var(--text-muted)">${i + 1}</strong></td>
+                        <td><span style="color:var(--primary-glow);font-weight:500;font-size:.85rem">${esc(m.course)}</span></td>
+                        <td>${esc(m.semester)}</td>
+                        <td><strong>${esc(m.module)}</strong></td>
+                        <td>${m.result ? `<strong>${m.result.marks}</strong>` : '<span style="color:var(--text-muted)">Pending</span>'}</td>
+                        <td>${m.result ? `<span class="grade-badge ${gradeClass(m.result.grade)}">${esc(m.result.grade)}</span>` : '<span style="color:var(--text-muted)">-</span>'}</td>
+                    </tr>`).join("");
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // Auto-load logged-in student's results
+        async function loadMyResults() {
+            if (!currentUser || !currentUser.id) return;
+            try {
+                const res = await fetch(`${API}/students/${currentUser.id}`);
+                const student = await res.json();
+                if (!res.ok) throw new Error(student.error);
+
+                document.getElementById("profileName").textContent = student.name;
+                document.getElementById("profileCourse").textContent = student.course;
+                document.getElementById("profileEmail").textContent = student.email;
+                profileCard.style.display = "block";
+                fetchAndShowModules(student.id);
+                const rRes = await fetch(`${API}/students/${currentUser.id}/results`);
+                const results = await rRes.json();
+                document.getElementById("profileResultCount").textContent = results.length;
+
+                if (results.length > 0) {
+                    const avg = results.reduce((sum, r) => sum + parseFloat(r.marks), 0) / results.length;
+                    document.getElementById("profileAvg").textContent = avg.toFixed(1);
+                    myResultsBody.innerHTML = results.map((r, i) => `
+                        <tr style="animation: fadeInUp 0.3s ease ${i * 0.06}s both">
+                            <td><strong style="color:var(--text-muted)">${i + 1}</strong></td>
+                            <td><strong>${esc(r.subject)}</strong></td>
+                            <td><strong>${r.marks}</strong></td>
+                            <td><span class="grade-badge ${gradeClass(r.grade)}">${esc(r.grade)}</span></td>
+                            <td>${esc(r.semester)}</td>
+                        </tr>
+                    `).join("");
+                    noResultsMsg.style.display = "none";
+                } else {
+                    myResultsBody.innerHTML = "";
+                    noResultsMsg.style.display = "block";
+                }
+                resultsCard.style.display = "block";
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // Also allow manual search
+        async function loadStudentList() {
+            try {
+                const res = await fetch(`${API}/students`);
+                const students = await res.json();
+                searchSelect.innerHTML = '<option value="">-- Choose a Student --</option>';
+                students.forEach(s => {
+                    const opt = document.createElement("option");
+                    opt.value = s.id;
+                    opt.textContent = `${s.name} — ${s.course}`;
+                    searchSelect.appendChild(opt);
+                });
+            } catch {}
+        }
+
+        searchBtn.addEventListener("click", search);
+        searchEmail.addEventListener("keypress", (e) => { if (e.key === "Enter") search(); });
+        searchSelect.addEventListener("change", () => { if (searchSelect.value) search(); });
+
+        async function search() {
+            const email = searchEmail.value.trim();
+            const studentId = searchSelect.value;
+            if (!email && !studentId) { alert("Please enter an email or select a student."); return; }
+
+            searchBtn.innerHTML = '<div class="loading-dots"><span></span><span></span><span></span></div> Searching...';
+
+            try {
+                let student;
+                if (studentId) {
+                    const res = await fetch(`${API}/students/${studentId}`);
+                    student = await res.json();
+                    if (!res.ok) throw new Error(student.error);
+                } else {
+                    const res = await fetch(`${API}/students`);
+                    const students = await res.json();
+                    student = students.find(s => s.email.toLowerCase() === email.toLowerCase());
+                    if (!student) { alert("No student found with that email."); return; }
+                }
+
+                document.getElementById("profileName").textContent = student.name;
+                document.getElementById("profileCourse").textContent = student.course;
+                document.getElementById("profileEmail").textContent = student.email;
+                profileCard.style.display = "block";
+                fetchAndShowModules(student.id);
+
+                const res = await fetch(`${API}/students/${student.id}/results`);
+                const results = await res.json();
+                document.getElementById("profileResultCount").textContent = results.length;
+
+                if (results.length > 0) {
+                    const avg = results.reduce((sum, r) => sum + parseFloat(r.marks), 0) / results.length;
+                    document.getElementById("profileAvg").textContent = avg.toFixed(1);
+                    myResultsBody.innerHTML = results.map((r, i) => `
+                        <tr style="animation: fadeInUp 0.3s ease ${i * 0.06}s both">
+                            <td><strong style="color:var(--text-muted)">${i + 1}</strong></td>
+                            <td><strong>${esc(r.subject)}</strong></td>
+                            <td><strong>${r.marks}</strong></td>
+                            <td><span class="grade-badge ${gradeClass(r.grade)}">${esc(r.grade)}</span></td>
+                            <td>${esc(r.semester)}</td>
+                        </tr>
+                    `).join("");
+                    noResultsMsg.style.display = "none";
+                } else {
+                    myResultsBody.innerHTML = "";
+                    noResultsMsg.style.display = "block";
+                }
+                resultsCard.style.display = "block";
+                profileCard.scrollIntoView({ behavior: "smooth", block: "start" });
+            } catch (err) { alert("Error: " + err.message); }
+            finally { searchBtn.innerHTML = "&#128269; Search"; }
+        }
+
+        function esc(text) { const d = document.createElement("div"); d.textContent = text; return d.innerHTML; }
+        function gradeClass(grade) { if (!grade) return ""; return "grade-" + grade.replace("+", "-plus"); }
+
+        loadStudentList();
+        if (currentUser && currentUser.id) loadMyResults();
+    </script>
+</body>
+</html>

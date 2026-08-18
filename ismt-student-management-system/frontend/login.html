@@ -1,0 +1,379 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISMT College — Login</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { display: flex; flex-direction: column; min-height: 100vh; }
+        .login-wrapper { flex: 1; display: flex; align-items: center; justify-content: center; padding: 2rem; }
+        .login-card {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+            max-width: 460px;
+            overflow: hidden;
+            animation: scaleIn 0.4s ease;
+        }
+        .login-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            padding: 2rem 2rem 1.5rem;
+            text-align: center;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+        .login-header::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            right: -20%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(243,156,18,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 5s ease-in-out infinite;
+        }
+        .login-logo {
+            width: 70px;
+            height: 70px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 900;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+            margin: 0 auto 1rem;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+        .login-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 0.3rem;
+        }
+        .login-header p { font-size: 0.85rem; opacity: 0.8; }
+        .login-body { padding: 2rem; }
+
+        .role-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .role-tab {
+            flex: 1;
+            padding: 0.7rem;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--surface);
+            cursor: pointer;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            transition: all var(--transition);
+            font-family: 'Inter', sans-serif;
+        }
+        .role-tab:hover { border-color: #e94560; color: #e94560; }
+        .role-tab.active {
+            background: linear-gradient(135deg, #e94560, #c0392b);
+            color: #fff;
+            border-color: #e94560;
+        }
+        .role-tab .tab-icon { font-size: 1.2rem; display: block; margin-bottom: 0.2rem; }
+
+        .login-error {
+            background: rgba(239,68,68,0.08);
+            color: var(--danger);
+            padding: 0.6rem 1rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.82rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            display: none;
+            border-left: 3px solid var(--danger);
+        }
+        .login-error.show { display: block; animation: fadeInUp 0.3s ease; }
+
+        .login-footer {
+            text-align: center;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            margin-top: 0.5rem;
+        }
+        .login-footer p { font-size: 0.78rem; color: var(--text-muted); }
+        .login-footer a { color: var(--primary-glow); text-decoration: none; font-weight: 500; }
+        .login-footer a:hover { text-decoration: underline; }
+
+        .credentials-hint {
+            background: var(--surface-2);
+            border-radius: var(--radius-sm);
+            padding: 0.8rem 1rem;
+            margin-top: 1rem;
+            font-size: 0.78rem;
+            color: var(--text-light);
+            border-left: 3px solid #f39c12;
+        }
+        .credentials-hint strong { color: var(--text); }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="topbar">
+        <div class="topbar-left">
+            <span>&#9742; +977-1-4112122 / 4112159</span>
+            <span>&#9993; info@ismt.edu.np</span>
+            <span>&#128205; Tinkune, Gairigaun, Kathmandu</span>
+        </div>
+        <div class="topbar-right">
+            <a href="https://ismt.edu.np" target="_blank">ismt.edu.np</a>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="home.html" class="nav-brand">
+            <div class="nav-logo">ISMT</div>
+            <div class="nav-text">
+                <h1>ISMT College</h1>
+                <p>Student Management System</p>
+            </div>
+        </a>
+        <div class="nav-links">
+            <a href="home.html" class="nav-link">Home</a>
+            <a href="login.html" class="nav-link active">Login</a>
+        </div>
+    </nav>
+
+    <!-- Login -->
+    <div class="login-wrapper">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-logo">ISMT</div>
+                <h2>Welcome Back</h2>
+                <p>International School of Management and Technology</p>
+            </div>
+            <div class="login-body">
+                <!-- Role Tabs -->
+                <div class="role-tabs">
+                    <button class="role-tab active" id="tabAdmin" onclick="switchRole('admin')">
+                        <span class="tab-icon">&#128736;</span>
+                        Admin
+                    </button>
+                    <button class="role-tab" id="tabTeacher" onclick="switchRole('teacher')">
+                        <span class="tab-icon">&#128218;</span>
+                        Teacher
+                    </button>
+                    <button class="role-tab" id="tabStudent" onclick="switchRole('student')">
+                        <span class="tab-icon">&#127891;</span>
+                        Student
+                    </button>
+                </div>
+
+                <!-- Error -->
+                <div class="login-error" id="loginError"></div>
+
+                <!-- Admin Login Form -->
+                <form id="adminForm" onsubmit="handleLogin(event, 'admin')">
+                    <div class="form-group">
+                        <label for="adminEmail">Admin Email</label>
+                        <input type="email" class="form-input" id="adminEmail" value="admin@ismt.edu.np" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="adminPassword">Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" class="form-input" id="adminPassword" placeholder="Enter password" required>
+                            <button type="button" class="eye-btn" onclick="togglePassword('adminPassword', this)">&#128065;</button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="adminLoginBtn" style="width:100%;justify-content:center;">
+                        Sign In as Admin
+                    </button>
+                    <div class="credentials-hint">
+                        <strong>Admin Credentials:</strong><br>
+                        Email: admin@ismt.edu.np &nbsp;|&nbsp; Password: admin
+                    </div>
+                </form>
+
+                <!-- Teacher Login Form -->
+                <form id="teacherForm" onsubmit="handleLogin(event, 'teacher')" style="display:none;">
+                    <div class="form-group">
+                        <label for="teacherEmail">Teacher Email</label>
+                        <select class="form-input" id="teacherEmail" required>
+                            <option value="rajesh@ismt.edu.np">Dr. Rajesh Kumar — rajesh@ismt.edu.np</option>
+                            <option value="sunita@ismt.edu.np">Dr. Sunita Sharma — sunita@ismt.edu.np</option>
+                            <option value="amit@ismt.edu.np">Prof. Amit Thapa — amit@ismt.edu.np</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="teacherPassword">Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" class="form-input" id="teacherPassword" placeholder="Enter your password" required>
+                            <button type="button" class="eye-btn" onclick="togglePassword('teacherPassword', this)">&#128065;</button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="teacherLoginBtn" style="width:100%;justify-content:center;">
+                        Sign In as Teacher
+                    </button>
+                    <div class="credentials-hint">
+                        <strong>Teacher Credentials:</strong><br>
+                        Default password for all teachers: <strong>ismt123</strong><br>
+                        Example: rajesh@ismt.edu.np / ismt123
+                    </div>
+                </form>
+
+                <!-- Student Login Form -->
+                <form id="studentForm" onsubmit="handleLogin(event, 'student')" style="display:none;">
+                    <div class="form-group">
+                        <label for="studentEmail">Student Email</label>
+                        <select class="form-input" id="studentEmail" required>
+                            <option value="alice@student.ismt.edu.np">Alice Johnson — alice@student.ismt.edu.np</option>
+                            <option value="bob@student.ismt.edu.np">Bob Martinez — bob@student.ismt.edu.np</option>
+                            <option value="charlie@student.ismt.edu.np">Charlie Patel — charlie@student.ismt.edu.np</option>
+                            <option value="diana@student.ismt.edu.np">Diana Kim — diana@student.ismt.edu.np</option>
+                            <option value="ethan@student.ismt.edu.np">Ethan Brown — ethan@student.ismt.edu.np</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentPassword">Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" class="form-input" id="studentPassword" placeholder="Enter your password" required>
+                            <button type="button" class="eye-btn" onclick="togglePassword('studentPassword', this)">&#128065;</button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="studentLoginBtn" style="width:100%;justify-content:center;">
+                        Sign In as Student
+                    </button>
+                    <div class="credentials-hint">
+                        <strong>Student Credentials:</strong><br>
+                        Default password for all students: <strong>ismt123</strong><br>
+                        Example: alice@college.edu / ismt123
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-bottom" style="border:none;margin:0;padding-top:0;">
+            <span>&copy; 2026 ISMT College. All rights reserved.</span>
+            <span>In partnership with <a href="https://www.sunderland.ac.uk/" target="_blank">University of Sunderland, UK</a></span>
+        </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script>
+        const API = window.API_URL || "";
+        let currentRole = "admin";
+
+        function togglePassword(inputId, btn) {
+            const input = document.getElementById(inputId);
+            if (input.type === "password") {
+                input.type = "text";
+                btn.innerHTML = "&#128064;";
+            } else {
+                input.type = "password";
+                btn.innerHTML = "&#128065;";
+            }
+        }
+
+        function switchRole(role) {
+            currentRole = role;
+            document.getElementById("tabAdmin").classList.toggle("active", role === "admin");
+            document.getElementById("tabTeacher").classList.toggle("active", role === "teacher");
+            document.getElementById("tabStudent").classList.toggle("active", role === "student");
+            document.getElementById("adminForm").style.display = role === "admin" ? "block" : "none";
+            document.getElementById("teacherForm").style.display = role === "teacher" ? "block" : "none";
+            document.getElementById("studentForm").style.display = role === "student" ? "block" : "none";
+            document.getElementById("loginError").classList.remove("show");
+        }
+
+        async function handleLogin(e, role) {
+            e.preventDefault();
+            const errorEl = document.getElementById("loginError");
+            const btn = document.getElementById(role + "LoginBtn");
+
+            const email = document.getElementById(role + "Email").value.trim();
+            const password = document.getElementById(role + "Password").value.trim();
+
+            if (!email || !password) {
+                errorEl.textContent = "Please fill in all fields.";
+                errorEl.classList.add("show");
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<div class="loading-dots"><span></span><span></span><span></span></div> Signing in...';
+
+            try {
+                const res = await fetch(`${API}/login/${role}`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email, password }),
+                });
+                const data = await res.json();
+
+                if (!res.ok) {
+                    errorEl.textContent = data.error || "Login failed.";
+                    errorEl.classList.add("show");
+                    return;
+                }
+
+                // Save user info to sessionStorage
+                sessionStorage.setItem("user", JSON.stringify(data));
+
+                // Redirect based on role
+                if (role === "admin") {
+                    window.location.href = "index.html";
+                } else if (role === "teacher") {
+                    window.location.href = "teacher.html";
+                } else {
+                    window.location.href = "student.html";
+                }
+            } catch (err) {
+                errorEl.textContent = "Cannot connect to server. Is Flask running?";
+                errorEl.classList.add("show");
+            } finally {
+                btn.disabled = false;
+                const labels = { admin: "Sign In as Admin", teacher: "Sign In as Teacher", student: "Sign In as Student" };
+                btn.textContent = labels[role];
+            }
+        }
+
+        // Fill a dropdown with live accounts from the API (keeps default options if offline)
+        async function loadAccounts() {
+            const esc = (t) => { const d = document.createElement("div"); d.textContent = t; return d.innerHTML; };
+            const populate = (selId, items, labelFn) => {
+                const sel = document.getElementById(selId);
+                if (!sel || !items || !items.length) return;
+                const current = sel.value;
+                sel.innerHTML = items.map(it => `<option value="${esc(it.email)}">${esc(labelFn(it))} — ${esc(it.email)}</option>`).join("");
+                if (items.some(it => it.email === current)) sel.value = current; // keep default selection
+            };
+            try {
+                const [sRes, tRes] = await Promise.all([fetch(`${API}/students`), fetch(`${API}/teachers`)]);
+                populate("studentEmail", await sRes.json(), s => s.name);
+                populate("teacherEmail", await tRes.json(), t => t.name);
+            } catch (e) { /* API offline -> keep the default options above */ }
+        }
+        loadAccounts();
+
+        // Check if already logged in
+        const user = sessionStorage.getItem("user");
+        if (user) {
+            const parsed = JSON.parse(user);
+            if (parsed.role === "admin") window.location.href = "index.html";
+            else if (parsed.role === "teacher") window.location.href = "teacher.html";
+            else window.location.href = "student.html";
+        }
+    </script>
+</body>
+</html>

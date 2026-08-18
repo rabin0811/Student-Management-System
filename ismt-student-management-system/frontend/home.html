@@ -1,0 +1,834 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISMT College — International School of Management and Technology</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ── Landing Page Specific ─────────────────────────── */
+        .landing-hero {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #e94560 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+            padding: 6rem 2rem 4rem;
+        }
+        .landing-hero::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(243,156,18,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+        .landing-hero::after {
+            content: '';
+            position: absolute;
+            bottom: -20%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+        .hero-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+            width: 100%;
+        }
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 1.2rem;
+            animation: fadeInUp 0.6s ease both;
+        }
+        .hero-text h1 span { color: #f39c12; }
+        .hero-text p {
+            font-size: 1.1rem;
+            opacity: 0.85;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            max-width: 520px;
+            animation: fadeInUp 0.6s ease 0.15s both;
+        }
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            animation: fadeInUp 0.6s ease 0.3s both;
+        }
+        .btn-hero {
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-hero-primary {
+            background: #e94560;
+            color: #fff;
+            box-shadow: 0 6px 25px rgba(233,69,96,0.4);
+        }
+        .btn-hero-primary:hover {
+            background: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 35px rgba(233,69,96,0.5);
+        }
+        .btn-hero-outline {
+            background: transparent;
+            color: #fff;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+        .btn-hero-outline:hover {
+            border-color: #fff;
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-3px);
+        }
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+        .hero-card {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 20px;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 400px;
+        }
+        .hero-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+        }
+        .hero-stat-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .hero-stat {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(255,255,255,0.06);
+            border-radius: 12px;
+        }
+        .hero-stat .num {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #f39c12;
+        }
+        .hero-stat .lbl {
+            font-size: 0.75rem;
+            opacity: 0.7;
+            margin-top: 0.2rem;
+        }
+
+        /* ── Sections ──────────────────────────────────────── */
+        .section { padding: 5rem 2rem; }
+        .section-alt { background: var(--surface-2); }
+        .section-dark { background: #1a1a2e; color: #fff; }
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+        .section-dark .section-title h2 { color: #fff; }
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .section-dark .section-title p { color: rgba(255,255,255,0.6); }
+        .section-title .underline {
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #e94560, #f39c12);
+            border-radius: 2px;
+            margin: 0.8rem auto 0;
+        }
+
+        /* ── About ─────────────────────────────────────────── */
+        .about-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        .about-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--text);
+            margin-bottom: 1rem;
+        }
+        .about-text p {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .about-feat {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+        }
+        .about-feat .icon {
+            width: 36px;
+            height: 36px;
+            background: rgba(233,69,96,0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+        .about-feat .text h4 { font-size: 0.88rem; font-weight: 700; color: var(--text); }
+        .about-feat .text p { font-size: 0.78rem; color: var(--text-muted); margin: 0; }
+        .about-image {
+            background: linear-gradient(135deg, #1a1a2e, #e94560);
+            border-radius: 20px;
+            padding: 3rem;
+            color: #fff;
+            text-align: center;
+        }
+        .about-image .big-num {
+            font-size: 4rem;
+            font-weight: 900;
+            color: #f39c12;
+        }
+        .about-image .big-label {
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+        .about-image .sub-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        .about-image .sub-stat .num { font-size: 1.4rem; font-weight: 700; }
+        .about-image .sub-stat .lbl { font-size: 0.75rem; opacity: 0.6; }
+
+        /* ── Courses ───────────────────────────────────────── */
+        .courses-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .course-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 1.8rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            transition: all var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .course-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #e94560, #f39c12);
+        }
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        .course-card .course-type {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #e94560;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .course-card h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.8rem;
+        }
+        .course-card .modules-list {
+            list-style: none;
+            margin-top: 0.8rem;
+        }
+        .course-card .modules-list li {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            padding: 0.3rem 0;
+            border-bottom: 1px dashed var(--border);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .course-card .modules-list li:last-child { border-bottom: none; }
+        .course-card .modules-list li::before {
+            content: '';
+            width: 5px;
+            height: 5px;
+            background: #e94560;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .course-card .modules-toggle {
+            font-size: 0.82rem;
+            color: #e94560;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            background: none;
+            margin-top: 0.5rem;
+            padding: 0;
+        }
+        .course-card .modules-toggle:hover { text-decoration: underline; }
+
+        /* ── Stats Bar ─────────────────────────────────────── */
+        .stats-bar {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+        .stats-bar-item {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        .stats-bar-item .icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        .stats-bar-item .num {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: #f39c12;
+        }
+        .stats-bar-item .lbl {
+            font-size: 0.82rem;
+            opacity: 0.7;
+            margin-top: 0.3rem;
+        }
+
+        /* ── Testimonials ──────────────────────────────────── */
+        .testimonials-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+        .testimonial-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 1.8rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            transition: all var(--transition);
+        }
+        .testimonial-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+        .testimonial-card .stars {
+            color: #f39c12;
+            font-size: 1rem;
+            margin-bottom: 0.8rem;
+        }
+        .testimonial-card .comment {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.7;
+            font-style: italic;
+            margin-bottom: 1.2rem;
+        }
+        .testimonial-card .author {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .testimonial-card .avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e94560, #f39c12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        .testimonial-card .author-info .name { font-weight: 700; font-size: 0.88rem; color: var(--text); }
+        .testimonial-card .author-info .meta { font-size: 0.75rem; color: var(--text-muted); }
+
+        /* ── CTA Section ───────────────────────────────────── */
+        .cta-section {
+            background: linear-gradient(135deg, #e94560, #c0392b);
+            padding: 4rem 2rem;
+            text-align: center;
+            color: #fff;
+        }
+        .cta-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
+        }
+        .cta-section p {
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .btn-cta {
+            padding: 1rem 2.5rem;
+            background: #fff;
+            color: #e94560;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* ── Responsive ────────────────────────────────────── */
+        @media (max-width: 768px) {
+            .hero-inner { grid-template-columns: 1fr; text-align: center; }
+            .hero-text h1 { font-size: 2rem; }
+            .hero-text p { margin: 0 auto 2rem; }
+            .hero-btns { justify-content: center; }
+            .hero-visual { display: none; }
+            .about-grid { grid-template-columns: 1fr; }
+            .about-image { order: -1; }
+            .stats-bar { grid-template-columns: 1fr 1fr; }
+            .courses-grid { grid-template-columns: 1fr; }
+            .testimonials-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="topbar">
+        <div class="topbar-left">
+            <span>&#9742; +977-1-4112122 / 4112159</span>
+            <span>&#9993; info@ismt.edu.np</span>
+            <span>&#128205; Tinkune, Gairigaun, Kathmandu</span>
+        </div>
+        <div class="topbar-right">
+            <a href="https://ismt.edu.np" target="_blank">ismt.edu.np</a>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="home.html" class="nav-brand">
+            <div class="nav-logo">ISMT</div>
+            <div class="nav-text">
+                <h1>ISMT College</h1>
+                <p>Student Management System</p>
+            </div>
+        </a>
+        <div class="nav-links">
+            <a href="#about" class="nav-link">About</a>
+            <a href="#courses" class="nav-link">Courses</a>
+            <a href="#testimonials" class="nav-link">Reviews</a>
+            <a href="login.html" class="btn btn-primary btn-sm">Get Started</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="landing-hero">
+        <div class="hero-inner">
+            <div class="hero-text">
+                <h1>Empowering Futures Through <span>British Education</span></h1>
+                <p>International School of Management and Technology — offering internationally recognized British degrees in partnership with the University of Sunderland, UK. Join Nepal's premier institution for IT, Business, and Hospitality education.</p>
+                <div class="hero-btns">
+                    <a href="login.html" class="btn-hero btn-hero-primary">Get Started &#10132;</a>
+                    <a href="#courses" class="btn-hero btn-hero-outline">Explore Courses</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <h3>Campus at a Glance</h3>
+                    <div class="hero-stat-row">
+                        <div class="hero-stat">
+                            <div class="num" id="heroStudents">--</div>
+                            <div class="lbl">Students</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="num" id="heroTeachers">--</div>
+                            <div class="lbl">Faculty</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="num" id="heroCourses">--</div>
+                            <div class="lbl">Courses</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="num" id="heroPassRate">--</div>
+                            <div class="lbl">Pass Rate</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="about-grid">
+            <div class="about-text">
+                <h3>About ISMT College</h3>
+                <p>Established in 2011, ISMT College (International School of Management and Technology) is one of Nepal's leading higher education institutions located in Tinkune, Gairigaun, Kathmandu.</p>
+                <p>In partnership with the University of Sunderland, UK, ISMT offers internationally recognized British degrees that open doors to global career opportunities.</p>
+                <div class="about-features">
+                    <div class="about-feat">
+                        <div class="icon">&#127891;</div>
+                        <div class="text">
+                            <h4>British Degrees</h4>
+                            <p>University of Sunderland, UK accredited</p>
+                        </div>
+                    </div>
+                    <div class="about-feat">
+                        <div class="icon">&#127758;</div>
+                        <div class="text">
+                            <h4>Global Recognition</h4>
+                            <p>Degrees accepted worldwide</p>
+                        </div>
+                    </div>
+                    <div class="about-feat">
+                        <div class="icon">&#128187;</div>
+                        <div class="text">
+                            <h4>Modern Facilities</h4>
+                            <p>State-of-the-art labs & library</p>
+                        </div>
+                    </div>
+                    <div class="about-feat">
+                        <div class="icon">&#128188;</div>
+                        <div class="text">
+                            <h4>Career Support</h4>
+                            <p>Placement & internship programs</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image">
+                <div class="big-num" id="aboutPassRate">--</div>
+                <div class="big-label">Overall Pass Rate</div>
+                <div class="sub-stats">
+                    <div class="sub-stat">
+                        <div class="num" id="aboutAvg">--</div>
+                        <div class="lbl">Avg Marks</div>
+                    </div>
+                    <div class="sub-stat">
+                        <div class="num" id="aboutStudents">--</div>
+                        <div class="lbl">Students</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="section section-alt" id="courses">
+        <div class="section-title">
+            <h2>Our Courses & Modules</h2>
+            <p>Explore our range of undergraduate and postgraduate programs designed to prepare you for the global marketplace.</p>
+            <div class="underline"></div>
+        </div>
+        <div class="courses-grid" id="coursesGrid"></div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="section section-dark">
+        <div class="section-title">
+            <h2>Student Performance</h2>
+            <p>Real-time academic statistics computed from all student results.</p>
+            <div class="underline"></div>
+        </div>
+        <div class="stats-bar">
+            <div class="stats-bar-item">
+                <div class="icon">&#127891;</div>
+                <div class="num" id="statStudents">--</div>
+                <div class="lbl">Total Students</div>
+            </div>
+            <div class="stats-bar-item">
+                <div class="icon">&#128203;</div>
+                <div class="num" id="statResults">--</div>
+                <div class="lbl">Results Recorded</div>
+            </div>
+            <div class="stats-bar-item">
+                <div class="icon">&#127942;</div>
+                <div class="num" id="statAvg">--</div>
+                <div class="lbl">Average Marks</div>
+            </div>
+            <div class="stats-bar-item">
+                <div class="icon">&#128200;</div>
+                <div class="num" id="statPassRate">--</div>
+                <div class="lbl">Pass Rate</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section" id="testimonials">
+        <div class="section-title">
+            <h2>What Our Students Say</h2>
+            <p>Real feedback from students and teachers in our management system.</p>
+            <div class="underline"></div>
+        </div>
+        <div class="testimonials-grid" id="testimonialsGrid">
+            <div style="text-align:center;color:var(--text-muted);padding:2rem;grid-column:1/-1;">Loading testimonials...</div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2>Ready to Start Your Journey?</h2>
+        <p>Join ISMT College and earn a British degree that opens doors to global opportunities.</p>
+        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+            <a href="login.html" class="btn-cta">Get Started Now &#10132;</a>
+            <a href="contact.html" class="btn-cta" style="background:transparent;color:#fff;border:2px solid rgba(255,255,255,0.4);">Contact Us &#9993;</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>ISMT College</h3>
+                <p>International School of Management and Technology — Established 2011. Offering internationally recognized British degrees in partnership with the University of Sunderland, UK.</p>
+            </div>
+            <div>
+                <h4>Courses</h4>
+                <ul>
+                    <li><a href="#courses">BSc IT</a></li>
+                    <li><a href="#courses">BBA</a></li>
+                    <li><a href="#courses">BHM</a></li>
+                    <li><a href="#courses">Cyber Security</a></li>
+                    <li><a href="#courses">MBA</a></li>
+                    <li><a href="#courses">MSc Computing</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="#">Tinkune, Gairigaun, Kathmandu</a></li>
+                    <li><a href="tel:+977-1-4112122">+977-1-4112122</a></li>
+                    <li><a href="mailto:info@ismt.edu.np">info@ismt.edu.np</a></li>
+                    <li><a href="https://ismt.edu.np" target="_blank">ismt.edu.np</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 ISMT College. All rights reserved.</span>
+            <span>In partnership with <a href="https://www.sunderland.ac.uk/" target="_blank">University of Sunderland, UK</a></span>
+        </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script>
+        const API = window.API_URL || "";
+
+        const ISMT_COURSES = {
+            "BSc IT": {
+                name: "BSc (Hons) Computer Systems Engineering — IT",
+                type: "Undergraduate",
+                modules: ["Software Engineering", "Computer Systems, Architectures and Networks", "Introduction to Programming", "Emerging Technologies", "Specialist Project", "Full Stack Development", "Agile Development and DevOps", "Database Systems", "Advanced Programming", "Cyber Security", "Enterprise Project", "Android Mobile Development", "Artificial Intelligence"]
+            },
+            "BBA": {
+                name: "BA (Hons) Business and Management — BBA",
+                type: "Undergraduate",
+                modules: ["Business Organizations and Society", "Business Management Skills Development", "Understanding Markets and Marketing", "Fundamentals of Financial Decision Making", "Managing Self and Others", "Delivering Projects for Organizational Success", "Integrated Marketing Practice", "Corporate Finance and Portfolio Valuation", "Strategic Leadership and Collaboration", "Business Consultancy Project"]
+            },
+            "BHM": {
+                name: "BSc (Hons) International Tourism & Hospitality — BHM",
+                type: "Undergraduate",
+                modules: ["Fundamentals of Tourism, Leisure and Hospitality", "Tourism and Heritage Management", "Impacts of Festivals and Events", "Global Tourism", "Marketing and Business for the Service Sector", "Cultural Tourism Festivals and Events", "Branding for the Service Sector", "International Hospitality Management", "Leadership and Management for the Service Sector"]
+            },
+            "BSc Cyber Security": {
+                name: "BSc (Hons) Cyber Security & Digital Forensics",
+                type: "Undergraduate",
+                modules: ["Introduction to Cyber Security", "Networking Fundamentals", "Programming for Security", "Operating Systems Security", "Cryptography", "Digital Forensics Fundamentals", "Network Security", "Ethical Hacking", "Malware Analysis", "Cloud Security", "Penetration Testing", "Security Consulting"]
+            },
+            "BSc Computer Science": {
+                name: "BSc (Hons) Computer Science",
+                type: "Undergraduate",
+                modules: ["Computer Science Fundamentals", "Mathematics for Computing", "Programming 1", "Data Structures and Algorithms", "Computer Architecture", "Software Engineering", "Database Systems", "Artificial Intelligence", "Machine Learning", "Cloud Computing", "Computer Science Project"]
+            },
+            "MBA": {
+                name: "Master of Business Administration — MBA",
+                type: "Postgraduate",
+                modules: ["Strategic Management", "Financial Management", "Marketing Management", "Human Resource Management", "Operations Management", "Business Research Methods", "Leadership and Change Management", "International Business", "Business Consultancy Project"]
+            },
+            "MSc Computing": {
+                name: "MSc Computing",
+                type: "Postgraduate",
+                modules: ["Advanced Programming", "Database Design and Implementation", "Network Security", "Cloud Computing", "Machine Learning", "Software Engineering Management", "Research Methods", "Emerging Technologies in Computing", "MSc Project and Dissertation"]
+            }
+        };
+
+        // Load stats
+        async function loadStats() {
+            try {
+                const res = await fetch(`${API}/public/stats`);
+                const data = await res.json();
+                document.getElementById("heroStudents").textContent = data.total_students;
+                document.getElementById("heroTeachers").textContent = data.total_teachers;
+                document.getElementById("heroCourses").textContent = data.total_courses;
+                document.getElementById("heroPassRate").textContent = data.pass_rate + "%";
+                document.getElementById("aboutPassRate").textContent = data.pass_rate + "%";
+                document.getElementById("aboutAvg").textContent = data.avg_marks;
+                document.getElementById("aboutStudents").textContent = data.total_students;
+                document.getElementById("statStudents").textContent = data.total_students;
+                document.getElementById("statResults").textContent = data.total_results;
+                document.getElementById("statAvg").textContent = data.avg_marks;
+                document.getElementById("statPassRate").textContent = data.pass_rate + "%";
+            } catch (e) {
+                console.error("Stats load error:", e);
+            }
+        }
+
+        // Load courses
+        function loadCourses() {
+            const grid = document.getElementById("coursesGrid");
+            grid.innerHTML = Object.entries(ISMT_COURSES).map(([key, c]) => {
+                const showModules = c.modules.slice(0, 4);
+                const hiddenModules = c.modules.slice(4);
+                const id = key.replace(/\s+/g, "-");
+                return `
+                    <div class="course-card">
+                        <div class="course-type">${c.type}</div>
+                        <h3>${c.name}</h3>
+                        <ul class="modules-list">
+                            ${showModules.map(m => `<li>${m}</li>`).join("")}
+                        </ul>
+                        ${hiddenModules.length > 0 ? `
+                            <ul class="modules-list" id="mods-${id}" style="display:none;">
+                                ${hiddenModules.map(m => `<li>${m}</li>`).join("")}
+                            </ul>
+                            <button class="modules-toggle" onclick="toggleModules('${id}', this)">+ Show ${hiddenModules.length} more modules</button>
+                        ` : ""}
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function toggleModules(id, btn) {
+            const el = document.getElementById("mods-" + id);
+            if (el.style.display === "none") {
+                el.style.display = "block";
+                btn.textContent = "Show less";
+            } else {
+                el.style.display = "none";
+                const count = el.querySelectorAll("li").length;
+                btn.textContent = `+ Show ${count} more modules`;
+            }
+        }
+
+        // Load testimonials
+        async function loadTestimonials() {
+            try {
+                const res = await fetch(`${API}/public/testimonials`);
+                const testimonials = await res.json();
+                const grid = document.getElementById("testimonialsGrid");
+                if (testimonials.length === 0) {
+                    grid.innerHTML = '<div style="text-align:center;color:var(--text-muted);padding:2rem;grid-column:1/-1;">No testimonials yet. Be the first to share your experience!</div>';
+                    return;
+                }
+                grid.innerHTML = testimonials.map(t => {
+                    const stars = "&#9733;".repeat(t.rating) + "&#9734;".repeat(5 - t.rating);
+                    const initials = t.student_name.split(" ").map(w => w[0]).join("").toUpperCase();
+                    return `
+                        <div class="testimonial-card">
+                            <div class="stars">${stars}</div>
+                            <div class="comment">"${t.comment}"</div>
+                            <div class="author">
+                                <div class="avatar">${initials}</div>
+                                <div class="author-info">
+                                    <div class="name">${t.student_name}</div>
+                                    <div class="meta">${t.course} &bull; ${t.subject}</div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+            } catch (e) {
+                console.error("Testimonials load error:", e);
+                document.getElementById("testimonialsGrid").innerHTML = '<div style="text-align:center;color:var(--text-muted);padding:2rem;grid-column:1/-1;">Could not load testimonials.</div>';
+            }
+        }
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener("click", (e) => {
+                const target = document.querySelector(a.getAttribute("href"));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: "smooth", block: "start" });
+                }
+            });
+        });
+
+        // Init
+        loadStats();
+        loadCourses();
+        loadTestimonials();
+    </script>
+</body>
+</html>

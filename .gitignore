@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Logs / local output
+*.log
+flask_error.txt
+flask_output.txt
+
+# Confidential deployment docs - NEVER push
+azure-deployment-tutorial-credentials.md
+azure-deployment-tutorial-credentials.html
+azure-deployment-tutorial.md
+azure-deployment-tutorial.html
+AZURE_DEPLOYMENT.md
+
+# Assignment / report materials
+UNIT28_*
+assignment.txt
+
+# Screenshots
+screenshots/
+more new screenshots/
+
+# OS / editor
+Thumbs.db
+.DS_Store
